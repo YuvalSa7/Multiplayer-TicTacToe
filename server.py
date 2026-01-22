@@ -1,12 +1,39 @@
 import socket
-
-import socket
-import threading
+import threading    
 
 # הגדרות רשת בסיסיות
 # Loopback - localhost
 IP = '127.0.0.1' 
 PORT = 5555
+
+
+def handle_client(client_socket, client_address):
+    print(f"[THREAD] Started for {client_address}")
+
+    try:
+        msg = "Welcome to Tic-Tac-Toe! You are connected."
+    
+        # שליחת הודעת קבלת פנים ללקוח [cite: 326]
+        client_socket.send(msg.encode('utf-8')) 
+    
+        # לולאת התקשורת - כאן ה-recv נמצא בתוך while True
+        while True:
+            # השרת מחכה למידע מהלקוח הספציפי הזה [cite: 366, 380]
+            data = client_socket.recv(1024).decode('utf-8')
+                
+            if not data:
+                # אם הלקוח סגר את הקשר מרצונו [cite: 252, 438]
+                break
+                    
+            print(f"[{client_address}] sent: {data}")
+            # כאן נשלח חזרה תשובה או נעדכן את הלוח
+            
+    except Exception as e:
+        print(f"[ERROR] with {client_address}: {e}")
+    
+    finally:
+        client_socket.close() # סגירת ה-Socket בסיום [cite: 256, 368]
+
 
 def start_server():
     # 1. יצירת Socket חדש מסוג IPv4 ופרוטוקול TCP [cite: 333, 334]
@@ -24,13 +51,17 @@ def start_server():
         while True:
             # 4. המתנה לחיבור חדש (פונקציה חוסמת) [cite: 324, 393]
             client_socket, client_address = server.accept()
-            print(f"[NEW CONNECTION] {client_address} connected.")
             
-            # כאן נשלב בהמשך Multi-threading לטיפול בכמה שחקנים במקביל [cite: 399]
-            client_socket.close() # סגירה זמנית רק לצורך הבדיקה הראשונית [cite: 327]
+            # לכל שחקן חדש, נפתח "תהליכון" (Thread) נפרד 
+            thread = threading.Thread(target=handle_client, args=(client_socket, client_address))
+            thread.start()
+
+            print(f"[ACTIVE CONNECTIONS] {threading.active_count() - 1}")
+
             
     except Exception as e:
         print(f"[ERROR] {e}")
+    
     finally:
         server.close() # סגירת ה-Socket הראשי בסיום [cite: 368]
 
