@@ -29,7 +29,7 @@ class TicTacToeClient:
         try:
             # התחברות לשרת [cite: 326, 378]
             self.client.connect((IP, PORT))
-            
+            print(f"[SUCCESS] Connected to server at {IP}:{PORT}")
             # הפעלת Thread לקבלת הודעות כדי לא לחסום את החלון 
             receive_thread = threading.Thread(target=self.receive_messages, daemon=True)
             receive_thread.start()
@@ -38,7 +38,9 @@ class TicTacToeClient:
         except Exception as e:
             print(f"Connection error: {e}")
         finally:
-            self.client.close() [cite: 368]
+            #self.client.close() [cite: 368]
+            messagebox.showerror("Connection Error", f"Could not connect to server: {e}")
+            self.root.destroy() # סגירת החלון אם אין חיבור
 
     def send_move(self, r, c):
         # שליחת הקואורדינציות לשרת [cite: 326]

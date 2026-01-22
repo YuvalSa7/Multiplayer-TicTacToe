@@ -11,6 +11,7 @@ PORT = 5555
 def start_server():
     # 1. יצירת Socket חדש מסוג IPv4 ופרוטוקול TCP [cite: 333, 334]
     server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     
     try:
         # 2. שיוך ה-Socket לכתובת ה-IP ולפורט שהגדרנו [cite: 321, 335]
