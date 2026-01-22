@@ -33,6 +33,7 @@ def handle_client(client_socket, client_address):
     
     finally:
         client_socket.close() # סגירת ה-Socket בסיום [cite: 256, 368]
+        print(f"[DISCONNECTED] {client_address} left.")
 
 
 def start_server():
