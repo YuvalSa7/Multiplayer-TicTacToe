@@ -1,0 +1,11 @@
+# קבצי מערכת של פייתון (נוצרים בזמן הרצה)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# הגדרות של VS Code
+.vscode/
+
+# קבצי מערכת הפעלה
+.DS_Store
+Thumbs.db
