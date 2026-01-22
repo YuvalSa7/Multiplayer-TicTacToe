@@ -6,6 +6,7 @@ import threading
 IP = '127.0.0.1' 
 PORT = 5555
 
+
 def handle_client(client_socket, client_address):
     print(f"[THREAD] Started for {client_address}")
 
@@ -31,8 +32,8 @@ def handle_client(client_socket, client_address):
         print(f"[ERROR] with {client_address}: {e}")
     
     finally:
-            
-    client_socket.close() # סגירת ה-Socket בסיום [cite: 256, 368]
+        client_socket.close() # סגירת ה-Socket בסיום [cite: 256, 368]
+
 
 def start_server():
     # 1. יצירת Socket חדש מסוג IPv4 ופרוטוקול TCP [cite: 333, 334]
